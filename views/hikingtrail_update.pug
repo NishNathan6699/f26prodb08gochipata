@@ -1,36 +1,56 @@
+
 extends layout
 
 block content
   h1= title
-  div.row(class='mb-2')
-    div.mr-1 ID is
-    div #{trail._id}
-  - let actionid = "/resource/hikingtrails/" + trail._id
-  form(id='TrailForm', action=actionid)
-    div.form-group
-      label.trailAttr(for='name') Name
-      input#name(type='text', name='name', value=trail.name)
-    div.form-group
-      label.trailAttr(for='location') Location
-      input#location(type='text', name='location', value=trail.location)
-    div.form-group
-      label.trailAttr(for='difficulty') Difficulty
-      input#difficulty(type='text', name='difficulty', value=trail.difficulty)
-    div.form-group
-      label.trailAttr(for='length') Length
-      input#length(type='number', step='any', name='length', value=trail.length)
-    input(type="submit")
+
+  if toShow
+    div.row(class='mb-2')
+      div.mr-1 ID is
+      div #{toShow._id}
+
+    - let actionid = "/resource/hikingtrails/" + toShow._id
+
+    form(id='TrailForm', action=actionid)
+      div.form-group
+        label.trailAttr(for='name') Name
+        input#name(type='text', name='name', value=toShow.name)
+
+      div.form-group
+        label.trailAttr(for='location') Location
+        input#location(type='text', name='location', value=toShow.location)
+
+      div.form-group
+        label.trailAttr(for='difficulty') Difficulty
+        input#difficulty(type='text', name='difficulty', value=toShow.difficulty)
+
+      div.form-group
+        label.trailAttr(for='length') Length
+        input#length(type='number', step='any', name='length', value=toShow.length)
+
+      button.btn.btn-primary(type='submit') Update Trail
+
+  else
+    h2 Hiking trail not found
+
   script.
-    document.forms['TrailForm'].addEventListener('submit', (event) => {
+    document.getElementById('TrailForm')?.addEventListener('submit', (event) => {
       event.preventDefault();
+
       fetch(event.target.action, {
         method: 'PUT',
         body: new URLSearchParams(new FormData(event.target))
-      }).then((resp) => {
+      })
+      .then((resp) => {
+        if (!resp.ok) {
+          throw new Error('Update request failed');
+        }
         return resp.json();
-      }).then((body) => {
+      })
+      .then((body) => {
         alert("Update succeeded");
-      }).catch((error) => {
-        alert("Update failed " + error);
+      })
+      .catch((error) => {
+        alert("Update failed: " + error.message);
       });
     });

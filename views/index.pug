@@ -2,29 +2,27 @@
 extends layout
 
 block content
-  h1= title
-  p Welcome to my WA Lab 10 Express application.
+  .container
+    h1 Hiking Trails Application
 
-  button(type="button", class="btn btn-secondary", onclick="reduce()") Sample Button
+    if !user
+      h2 Welcome to Hiking Trails
 
-  div#use Take some away
+      a.btn.btn-primary(href="/login") Login
 
-  p
-    a(href="/hikingtrails") View Hiking Trails
-  p
-    a(href="/grid?rows=6&cols=5") View Grid
-  p
-    a(href="/selector") Choose Random Trails
+      br
+      br
 
-  script.
-    let current = 11;
-    let quantity = 2;
+      a.btn.btn-success(href="/register") Register
 
-    function reduce() {
-      current = current - quantity;
-      if (current < 0) {
-        current = 0;
-      }
-      document.getElementById("use").innerHTML =
-        `Reduced by ${quantity} to ${current}`;
-    }
+    else
+      h2 Welcome #{user.username}
+
+      p You are currently logged in.
+
+      a.btn.btn-primary(href="/hikingtrails") View Hiking Trails
+
+      br
+      br
+
+      a.btn.btn-danger(href="/logout") Logout

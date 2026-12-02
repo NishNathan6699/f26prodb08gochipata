@@ -232,12 +232,10 @@ exports.hikingtrail_delete = async function(req, res) {
 // ===============================
 // UPDATE PAGE
 // ===============================
+
 exports.hikingtrail_update_Page = async function(req, res) {
     const id = req.query.id;
 
-    console.log('Update view for ID:', id);
-
-    // Validate ID before searching MongoDB
     if (!/^[a-fA-F0-9]{24}$/.test(id || '')) {
         return res.status(400).send('Invalid hiking trail ID');
     }
@@ -249,17 +247,17 @@ exports.hikingtrail_update_Page = async function(req, res) {
             return res.status(404).send('Hiking trail not found');
         }
 
-        
-         res.render('hikingtrailupdate', {
-         title: 'Update Hiking Trail',
-         toShow: result
-         });
-
+        res.render('hikingtrailupdate', {
+            title: 'Update Hiking Trail',
+            toShow: result
+        });
 
     } catch (err) {
-        res.status(500).send('Error: ' + err.message);
+        console.error(err);
+        res.status(500).send('Error loading hiking trail');
     }
 };
+
 
 
 // ===============================
