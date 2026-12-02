@@ -16,25 +16,26 @@ const secured = (req, res, next) => {
 router.get('/',
     hikingtrail_controller.hikingtrail_view_all_Page);
 
-// Create page
-router.get('/create',
+// BONUS 2: Protect Create page
+router.get('/create', secured,
     hikingtrail_controller.hikingtrail_create_Page);
 
-// Update page - PROTECTED
+// Protect Update page
 router.get('/update', secured,
     hikingtrail_controller.hikingtrail_update_Page);
 
-// Delete page
-router.get('/delete',
+// BONUS 2: Protect Delete page
+router.get('/delete', secured,
     hikingtrail_controller.hikingtrail_delete_Page);
 
 // Detail page
 router.get('/:id',
     hikingtrail_controller.hikingtrail_item_Page);
 
-// Detail page with mode
+// Protect Update and Delete modes
 router.get('/:id/:mode', (req, res, next) => {
-    if (req.params.mode === 'update') {
+    if (req.params.mode === 'update' ||
+        req.params.mode === 'delete') {
         return secured(req, res, next);
     }
 
