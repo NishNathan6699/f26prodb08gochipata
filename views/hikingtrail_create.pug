@@ -1,32 +1,49 @@
+
 extends layout
 
 block content
   h1= title
+
   form(id='TrailForm', action="/resource/hikingtrails", method="POST")
     div.form-group
       label.trailAttr(for='name') Name
-      input#name(type='text', name='name')
+      input#name(type='text', name='name', required)
+
     div.form-group
       label.trailAttr(for='location') Location
-      input#location(type='text', name='location')
+      input#location(type='text', name='location', required)
+
     div.form-group
       label.trailAttr(for='difficulty') Difficulty
-      input#difficulty(type='text', name='difficulty')
+      input#difficulty(type='text', name='difficulty', required)
+
     div.form-group
       label.trailAttr(for='length') Length
-      input#length(type='number', step='any', name='length')
-    input(type="submit")
+      input#length(type='number', step='any', name='length', required)
+
+    input(type="submit", value="Create Trail")
+
   script.
-    document.forms['TrailForm'].addEventListener('submit', (event) => {
+    document.forms['TrailForm'].addEventListener('submit', async (event) => {
       event.preventDefault();
-      fetch(event.target.action, {
-        method: 'POST',
-        body: new URLSearchParams(new FormData(event.target))
-      }).then((resp) => {
-        return resp.json();
-      }).then((body) => {
+
+      try {
+        const response = await fetch(event.target.action, {
+          method: 'POST',
+          body: new URLSearchParams(new FormData(event.target))
+        });
+
+        const body = await response.json();
+
+        if (!response.ok) {
+          alert("Validation Error: " + body.error);
+          return;
+        }
+
         alert("Save succeeded");
-      }).catch((error) => {
-        alert("Save failed " + error);
-      });
+        window.location.href = "/hikingtrails";
+
+      } catch (error) {
+        alert("Save failed: " + error.message);
+      }
     });

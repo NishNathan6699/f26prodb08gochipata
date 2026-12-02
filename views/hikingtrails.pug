@@ -5,7 +5,8 @@ block content
   h1= title
   p Available Hiking Trails
 
-  a.btn.btn-primary.mb-3(href='/hikingtrails/create') Add Trail
+  // Create button
+  a.btn.btn-success.mb-3(href='/hikingtrails/create') Create New Trail
 
   - let items = results
 
@@ -18,13 +19,13 @@ block content
           p Distance: #{item.length} miles
           p Difficulty: #{item.difficulty}
 
-          // LAB 13 PART 1: Buttons for each trail
+          // Links for each hiking trail
           - let detailLink = '/hikingtrails/' + item._id
           - let updateLink = '/hikingtrails/update?id=' + item._id
-          - let deleteLink = '/hikingtrails/' + item._id + '/delete'
+          - let deleteLink = '/hikingtrails/delete?id=' + item._id
 
           .d-flex.gap-2.flex-wrap
-            a.btn.btn-outline-primary(href=detailLink) Inspect
+            a.btn.btn-outline-primary(href=detailLink) Detail
             a.btn.btn-primary(href=updateLink) Update
             a.btn.btn-outline-danger(href=deleteLink) Delete
 

@@ -188,7 +188,10 @@ exports.hikingtrail_update_put = async function(req, res) {
         res.json(result);
 
     } catch (err) {
-        res.status(500).json({
+        const status =
+            err.name === 'ValidationError' ? 400 : 500;
+
+        res.status(status).json({
             error: err.message
         });
     }
